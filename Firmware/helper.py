@@ -40,7 +40,7 @@ def copy_html(env):
     print("Creating html.h from index.html")
     with open(SOURCE_HTML, "r", encoding="utf-8") as fin:
         content = fin.read()
-        if env["PIOENV"] in ("release", "production") and minify_html is not None:
+        if env["PIOENV"] in ("release", "release_c6", "production") and minify_html is not None:
             print("minify html")
             content = minify_html.minify(
                 content,
@@ -66,7 +66,7 @@ def copy_html(env):
                 preserve_brace_template_syntax=False,          # preserve {{ }}, {% %}, {# #} (Jinja, Handlebars, etc.)
                 preserve_chevron_percent_template_syntax=False, # preserve <% %> (EJS, ERB, JSP, etc.)
             )
-        elif env["PIOENV"] in ("release", "production"):
+        elif env["PIOENV"] in ("release", "release_c6", "production"):
             print("\033[91mminify_html not installed, skipping HTML minification\033[0m")
             print(f"\033[91mPlatformIO Python: {sys.executable}\033[0m")
             print("\033[91mInstall with: <that-python> -m pip install minify-html\033[0m")

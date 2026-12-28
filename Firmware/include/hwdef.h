@@ -1,5 +1,7 @@
 #pragma once
 
+#include <sdkconfig.h>
+
 #define GPIO_CONFIG_BUTTON 0
 #define GPIO_BOOT_BUTTON 9
 #define GPIO_STATUS_LED 8
@@ -9,7 +11,11 @@
 #define GPIO_OTGREEN_LED 21
 #define GPIO_RMT_TX 21
 #define GPIO_BYPASS_RELAY 20
+#if CONFIG_IDF_TARGET_ESP32C6
+#define GPIO_STEPUP_ENABLE 22 // GPIO10 is not available on ESP32-C6-MINI-1
+#else
 #define GPIO_STEPUP_ENABLE 10
+#endif
 #define GPIO_1WIRE_DIO 4
 #define GPIO_OTSLAVE_IN 6
 #define GPIO_OTSLAVE_OUT 7
