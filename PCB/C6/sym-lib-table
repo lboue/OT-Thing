@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "OTThing_C6")(type "KiCad")(uri "${KIPRJMOD}/OTThing_C6.kicad_sym")(options "")(descr "ESP32-C6-MINI-1"))
+)
